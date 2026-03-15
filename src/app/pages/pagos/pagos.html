@@ -1,0 +1,99 @@
+<h2 class="page-title">Gestión de pagos</h2>
+
+<div class="top-actions">
+  <button class="btn btn-primary" type="button" (click)="mostrarFormulario = true">
+    Agregar nuevo
+  </button>
+</div>
+
+<div class="form-card" *ngIf="mostrarFormulario">
+  <h3>{{ editando ? 'Editar pago' : 'Nuevo pago' }}</h3>
+
+  <form (ngSubmit)="guardarPago()">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Alumno</label>
+        <select [(ngModel)]="pago.idAlumno" name="idAlumno" required>
+          <option *ngFor="let alumno of alumnos" [ngValue]="alumno.idAlumno">
+            {{ alumno.nombre }} {{ alumno.apellido }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Monto</label>
+        <input type="number" step="0.01" [(ngModel)]="pago.monto" name="monto" required>
+      </div>
+
+      <div class="form-group">
+        <label>Fecha de pago</label>
+        <input type="date" [(ngModel)]="pago.fechaPago" name="fechaPago" required>
+      </div>
+
+      <div class="form-group">
+        <label>Método de pago</label>
+        <input type="text" [(ngModel)]="pago.metodoPago" name="metodoPago" required>
+      </div>
+
+      <div class="form-group">
+        <label>Concepto</label>
+        <input type="text" [(ngModel)]="pago.concepto" name="concepto" required>
+      </div>
+
+      <div class="form-group">
+        <label>Descripción</label>
+        <input type="text" [(ngModel)]="pago.descripcion" name="descripcion">
+      </div>
+
+      <div class="form-group">
+        <label>Estado</label>
+        <input type="text" [(ngModel)]="pago.estado" name="estado">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" type="submit">
+        {{ editando ? 'Actualizar' : 'Guardar' }}
+      </button>
+      <button class="btn btn-secondary" type="button" (click)="resetFormulario()">
+        Cancelar
+      </button>
+    </div>
+  </form>
+</div>
+
+<hr class="section-divider">
+
+<div class="table-container">
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Alumno</th>
+        <th>Monto</th>
+        <th>Fecha</th>
+        <th>Método</th>
+        <th>Concepto</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let pago of pagos">
+        <td>{{ pago.idPago }}</td>
+        <td>{{ obtenerNombreAlumno(pago.idAlumno) }}</td>
+        <td>{{ pago.monto }}</td>
+        <td>{{ pago.fechaPago }}</td>
+        <td>{{ pago.metodoPago }}</td>
+        <td>{{ pago.concepto }}</td>
+        <td>{{ pago.estado }}</td>
+        <td>
+          <div class="actions">
+            <button class="btn btn-warning" type="button" (click)="editarPago(pago)">Editar</button>
+            <button class="btn btn-danger" type="button" (click)="eliminarPago(pago.idPago)">Eliminar</button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

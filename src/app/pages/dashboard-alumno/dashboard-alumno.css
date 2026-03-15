@@ -1,0 +1,65 @@
+.simple-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.role-hero {
+  padding: 28px;
+  border-radius: 24px;
+  color: white;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+}
+
+.alumno-hero {
+  background: linear-gradient(135deg, #7c3aed, #8b5cf6, #6366f1);
+}
+
+.hero-badge {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.12);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.role-hero h2 {
+  font-size: 32px;
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+
+.role-hero p {
+  color: rgba(255,255,255,0.88);
+}
+
+.role-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.role-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.07);
+}
+
+.role-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.role-card h3 {
+  font-size: 34px;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.role-card p {
+  color: #64748b;
+}

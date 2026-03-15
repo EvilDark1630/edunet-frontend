@@ -1,0 +1,88 @@
+<h2 class="page-title">Gestión de docentes</h2>
+
+<div class="top-actions">
+  <button class="btn btn-primary" type="button" (click)="mostrarFormulario = true">
+    Agregar nuevo
+  </button>
+</div>
+
+<div class="form-card" *ngIf="mostrarFormulario">
+  <h3>{{ editando ? 'Editar docente' : 'Nuevo docente' }}</h3>
+
+  <form (ngSubmit)="guardarDocente()">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Nombre</label>
+        <input type="text" [(ngModel)]="docente.nombre" name="nombre" required>
+      </div>
+
+      <div class="form-group">
+        <label>Apellido</label>
+        <input type="text" [(ngModel)]="docente.apellido" name="apellido" required>
+      </div>
+
+      <div class="form-group">
+        <label>DNI</label>
+        <input type="text" [(ngModel)]="docente.dni" name="dni" required>
+      </div>
+
+      <div class="form-group">
+        <label>Correo</label>
+        <input type="email" [(ngModel)]="docente.correo" name="correo">
+      </div>
+
+      <div class="form-group">
+        <label>Teléfono</label>
+        <input type="text" [(ngModel)]="docente.telefono" name="telefono">
+      </div>
+
+      <div class="form-group">
+        <label>Especialidad</label>
+        <input type="text" [(ngModel)]="docente.especialidad" name="especialidad" required>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" type="submit">
+        {{ editando ? 'Actualizar' : 'Guardar' }}
+      </button>
+      <button class="btn btn-secondary" type="button" (click)="resetFormulario()">
+        Cancelar
+      </button>
+    </div>
+  </form>
+</div>
+
+<hr class="section-divider">
+
+<div class="table-container">
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>DNI</th>
+        <th>Correo</th>
+        <th>Especialidad</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let docente of docentes">
+        <td>{{ docente.idDocente }}</td>
+        <td>{{ docente.nombre }}</td>
+        <td>{{ docente.apellido }}</td>
+        <td>{{ docente.dni }}</td>
+        <td>{{ docente.correo }}</td>
+        <td>{{ docente.especialidad }}</td>
+        <td>
+          <div class="actions">
+            <button class="btn btn-warning" type="button" (click)="editarDocente(docente)">Editar</button>
+            <button class="btn btn-danger" type="button" (click)="eliminarDocente(docente.idDocente)">Eliminar</button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

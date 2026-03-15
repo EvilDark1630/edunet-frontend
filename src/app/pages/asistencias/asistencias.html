@@ -1,0 +1,103 @@
+<h2 class="page-title">Gestión de asistencias</h2>
+
+<div class="top-actions">
+  <div class="search-box">
+    <input
+      type="text"
+      placeholder="Buscar asistencia..."
+      [(ngModel)]="filtro"
+    />
+  </div>
+
+  <button class="btn btn-primary" type="button" (click)="mostrarFormulario = true">
+    Agregar nuevo
+  </button>
+</div>
+
+<div class="form-card" *ngIf="mostrarFormulario">
+  <h3>{{ editando ? 'Editar asistencia' : 'Nueva asistencia' }}</h3>
+
+  <form (ngSubmit)="guardarAsistencia()">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Alumno</label>
+        <select [(ngModel)]="asistencia.idAlumno" name="idAlumno" required>
+          <option *ngFor="let alumno of alumnos" [ngValue]="alumno.idAlumno">
+            {{ alumno.nombre }} {{ alumno.apellido }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Curso</label>
+        <select [(ngModel)]="asistencia.idCurso" name="idCurso" required>
+          <option *ngFor="let curso of cursos" [ngValue]="curso.idCurso">
+            {{ curso.nombreCurso }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Fecha</label>
+        <input type="date" [(ngModel)]="asistencia.fecha" name="fecha" required>
+      </div>
+
+      <div class="form-group">
+        <label>Estado</label>
+        <select [(ngModel)]="asistencia.presente" name="presente" required>
+          <option [ngValue]="true">Presente</option>
+          <option [ngValue]="false">Ausente</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Observación</label>
+        <input type="text" [(ngModel)]="asistencia.observacion" name="observacion">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" type="submit">
+        {{ editando ? 'Actualizar' : 'Guardar' }}
+      </button>
+
+      <button class="btn btn-secondary" type="button" (click)="resetFormulario()">
+        Cancelar
+      </button>
+    </div>
+  </form>
+</div>
+
+<hr class="section-divider">
+
+<div class="table-container">
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Alumno</th>
+        <th>Curso</th>
+        <th>Fecha</th>
+        <th>Estado</th>
+        <th>Observación</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let asistencia of filtrarAsistencias()">
+        <td>{{ asistencia.idAsistencia }}</td>
+        <td>{{ obtenerNombreAlumno(asistencia.idAlumno) }}</td>
+        <td>{{ obtenerNombreCurso(asistencia.idCurso) }}</td>
+        <td>{{ asistencia.fecha }}</td>
+        <td>{{ asistencia.presente ? 'Presente' : 'Ausente' }}</td>
+        <td>{{ asistencia.observacion }}</td>
+        <td>
+          <div class="actions">
+            <button class="btn btn-warning" type="button" (click)="editarAsistencia(asistencia)">Editar</button>
+            <button class="btn btn-danger" type="button" (click)="eliminarAsistencia(asistencia.idAsistencia)">Eliminar</button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

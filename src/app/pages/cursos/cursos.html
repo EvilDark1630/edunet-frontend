@@ -1,0 +1,88 @@
+<h2 class="page-title">Gestión de cursos</h2>
+
+<div class="top-actions">
+  <button class="btn btn-primary" type="button" (click)="mostrarFormulario = true">
+    Agregar nuevo
+  </button>
+</div>
+
+<div class="form-card" *ngIf="mostrarFormulario">
+  <h3>{{ editando ? 'Editar curso' : 'Nuevo curso' }}</h3>
+
+  <form (ngSubmit)="guardarCurso()">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Nombre del curso</label>
+        <input type="text" [(ngModel)]="curso.nombreCurso" name="nombreCurso" required>
+      </div>
+
+      <div class="form-group">
+        <label>Descripción</label>
+        <input type="text" [(ngModel)]="curso.descripcion" name="descripcion">
+      </div>
+
+      <div class="form-group">
+        <label>Aula</label>
+        <input type="text" [(ngModel)]="curso.aula" name="aula">
+      </div>
+
+      <div class="form-group">
+        <label>Periodo</label>
+        <input type="text" [(ngModel)]="curso.periodo" name="periodo" required>
+      </div>
+
+      <div class="form-group">
+        <label>Docente</label>
+        <select [(ngModel)]="curso.idDocente" name="idDocente">
+          <option [ngValue]="undefined">Seleccionar docente</option>
+          <option *ngFor="let docente of docentes" [ngValue]="docente.idDocente">
+            {{ docente.nombre }} {{ docente.apellido }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" type="submit">
+        {{ editando ? 'Actualizar' : 'Guardar' }}
+      </button>
+      <button class="btn btn-secondary" type="button" (click)="resetFormulario()">
+        Cancelar
+      </button>
+    </div>
+  </form>
+</div>
+
+<hr class="section-divider">
+
+<div class="table-container">
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Curso</th>
+        <th>Descripción</th>
+        <th>Aula</th>
+        <th>Periodo</th>
+        <th>Docente</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let curso of cursos">
+        <td>{{ curso.idCurso }}</td>
+        <td>{{ curso.nombreCurso }}</td>
+        <td>{{ curso.descripcion }}</td>
+        <td>{{ curso.aula }}</td>
+        <td>{{ curso.periodo }}</td>
+        <td>{{ obtenerNombreDocente(curso.idDocente) }}</td>
+        <td>
+          <div class="actions">
+            <button class="btn btn-warning" type="button" (click)="editarCurso(curso)">Editar</button>
+            <button class="btn btn-danger" type="button" (click)="eliminarCurso(curso.idCurso)">Eliminar</button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

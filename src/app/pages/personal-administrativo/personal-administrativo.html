@@ -1,0 +1,99 @@
+<h2 class="page-title">Gestión de personal administrativo</h2>
+
+<div class="top-actions">
+  <div class="search-box">
+    <input
+      type="text"
+      placeholder="Buscar personal..."
+      [(ngModel)]="filtro"
+    />
+  </div>
+
+  <button class="btn btn-primary" type="button" (click)="mostrarFormulario = true">
+    Agregar nuevo
+  </button>
+</div>
+
+<div class="form-card" *ngIf="mostrarFormulario">
+  <h3>{{ editando ? 'Editar personal administrativo' : 'Nuevo personal administrativo' }}</h3>
+
+  <form (ngSubmit)="guardarPersonal()">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Nombre</label>
+        <input type="text" [(ngModel)]="personal.nombre" name="nombre" required>
+      </div>
+
+      <div class="form-group">
+        <label>Apellido</label>
+        <input type="text" [(ngModel)]="personal.apellido" name="apellido" required>
+      </div>
+
+      <div class="form-group">
+        <label>DNI</label>
+        <input type="text" [(ngModel)]="personal.dni" name="dni" required>
+      </div>
+
+      <div class="form-group">
+        <label>Correo</label>
+        <input type="email" [(ngModel)]="personal.correo" name="correo">
+      </div>
+
+      <div class="form-group">
+        <label>Teléfono</label>
+        <input type="text" [(ngModel)]="personal.telefono" name="telefono">
+      </div>
+
+      <div class="form-group">
+        <label>Cargo</label>
+        <input type="text" [(ngModel)]="personal.cargo" name="cargo" required>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" type="submit">
+        {{ editando ? 'Actualizar' : 'Guardar' }}
+      </button>
+
+      <button class="btn btn-secondary" type="button" (click)="resetFormulario()">
+        Cancelar
+      </button>
+    </div>
+  </form>
+</div>
+
+<hr class="section-divider">
+
+<div class="table-container">
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>DNI</th>
+        <th>Correo</th>
+        <th>Teléfono</th>
+        <th>Cargo</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let personal of filtrarPersonal()">
+        <td>{{ personal.idPersonalAdmin }}</td>
+        <td>{{ personal.nombre }}</td>
+        <td>{{ personal.apellido }}</td>
+        <td>{{ personal.dni }}</td>
+        <td>{{ personal.correo }}</td>
+        <td>{{ personal.telefono }}</td>
+        <td>{{ personal.cargo }}</td>
+        <td>
+          <div class="actions">
+            <button class="btn btn-warning" type="button" (click)="editarPersonal(personal)">Editar</button>
+            <button class="btn btn-danger" type="button" (click)="eliminarPersonal(personal.idPersonalAdmin)">Eliminar</button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

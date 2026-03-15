@@ -1,0 +1,93 @@
+<div class="dashboard-shell">
+  <section class="dashboard-hero">
+    <div class="hero-content">
+      <span class="hero-badge">Panel administrativo</span>
+      <h2>Dashboard general de EduNet</h2>
+      <p>Supervisa indicadores académicos, financieros y operativos desde un solo lugar.</p>
+    </div>
+
+    <div class="hero-mini-card">
+      <div class="mini-icon">📊</div>
+      <div>
+        <h4>Control institucional</h4>
+        <p>Resumen global del sistema</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-grid">
+    <article class="stat-card stat-card-alumnos">
+      <div class="stat-top"><div class="stat-icon">👨‍🎓</div><span class="stat-label">Alumnos</span></div>
+      <div class="stat-value">{{ totalAlumnos }}</div>
+      <div class="stat-subtitle">Total registrados</div>
+    </article>
+
+    <article class="stat-card stat-card-docentes">
+      <div class="stat-top"><div class="stat-icon">👨‍🏫</div><span class="stat-label">Docentes</span></div>
+      <div class="stat-value">{{ totalDocentes }}</div>
+      <div class="stat-subtitle">Total activos</div>
+    </article>
+
+    <article class="stat-card stat-card-cursos">
+      <div class="stat-top"><div class="stat-icon">📚</div><span class="stat-label">Cursos</span></div>
+      <div class="stat-value">{{ totalCursos }}</div>
+      <div class="stat-subtitle">Oferta académica</div>
+    </article>
+
+    <article class="stat-card stat-card-matriculas">
+      <div class="stat-top"><div class="stat-icon">📝</div><span class="stat-label">Matrículas</span></div>
+      <div class="stat-value">{{ totalMatriculas }}</div>
+      <div class="stat-subtitle">Registros totales</div>
+    </article>
+
+    <article class="stat-card stat-card-pagos">
+      <div class="stat-top"><div class="stat-icon">💳</div><span class="stat-label">Pagos</span></div>
+      <div class="stat-value">{{ totalPagos }}</div>
+      <div class="stat-subtitle">Operaciones registradas</div>
+    </article>
+
+    <article class="stat-card stat-card-notas">
+      <div class="stat-top"><div class="stat-icon">🏅</div><span class="stat-label">Notas</span></div>
+      <div class="stat-value">{{ totalNotas }}</div>
+      <div class="stat-subtitle">Evaluaciones cargadas</div>
+    </article>
+  </section>
+
+  <section class="dashboard-panels">
+    <article class="panel-card panel-wide">
+      <div class="panel-header">
+        <div>
+          <h3>Alumnos por curso</h3>
+          <p>Distribución de matrículas por asignatura</p>
+        </div>
+      </div>
+      <div class="chart-frame">
+        <canvas id="alumnosPorCursoChart"></canvas>
+      </div>
+    </article>
+
+    <article class="panel-card">
+      <div class="panel-header">
+        <div>
+          <h3>Pagos por mes</h3>
+          <p>Movimiento mensual registrado</p>
+        </div>
+      </div>
+      <div class="chart-frame">
+        <canvas id="pagosPorMesChart"></canvas>
+      </div>
+    </article>
+
+    <article class="panel-card">
+      <div class="panel-header">
+        <div>
+          <h3>Promedio de notas</h3>
+          <p>Rendimiento por curso</p>
+        </div>
+      </div>
+      <div class="chart-frame chart-frame-donut">
+        <canvas id="notasPromedioChart"></canvas>
+      </div>
+    </article>
+  </section>
+</div>

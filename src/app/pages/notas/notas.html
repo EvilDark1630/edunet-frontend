@@ -1,0 +1,98 @@
+<h2 class="page-title">Gestión de notas</h2>
+
+<div class="top-actions">
+  <button class="btn btn-primary" type="button" (click)="mostrarFormulario = true">
+    Agregar nuevo
+  </button>
+</div>
+
+<div class="form-card" *ngIf="mostrarFormulario">
+  <h3>{{ editando ? 'Editar nota' : 'Nueva nota' }}</h3>
+
+  <form (ngSubmit)="guardarNota()">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Alumno</label>
+        <select [(ngModel)]="notaForm.idAlumno" name="idAlumno" required>
+          <option *ngFor="let alumno of alumnos" [ngValue]="alumno.idAlumno">
+            {{ alumno.nombre }} {{ alumno.apellido }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Curso</label>
+        <select [(ngModel)]="notaForm.idCurso" name="idCurso" required>
+          <option *ngFor="let curso of cursos" [ngValue]="curso.idCurso">
+            {{ curso.nombreCurso }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Tipo de evaluación</label>
+        <input type="text" [(ngModel)]="notaForm.tipoEvaluacion" name="tipoEvaluacion" required>
+      </div>
+
+      <div class="form-group">
+        <label>Nota</label>
+        <input type="number" step="0.01" [(ngModel)]="notaForm.nota" name="nota" required>
+      </div>
+
+      <div class="form-group">
+        <label>Fecha de registro</label>
+        <input type="date" [(ngModel)]="notaForm.fechaRegistro" name="fechaRegistro" required>
+      </div>
+
+      <div class="form-group">
+        <label>Observaciones</label>
+        <input type="text" [(ngModel)]="notaForm.observaciones" name="observaciones">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" type="submit">
+        {{ editando ? 'Actualizar' : 'Guardar' }}
+      </button>
+      <button class="btn btn-secondary" type="button" (click)="resetFormulario()">
+        Cancelar
+      </button>
+    </div>
+  </form>
+</div>
+
+<hr class="section-divider">
+
+<div class="table-container">
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Alumno</th>
+        <th>Curso</th>
+        <th>Tipo</th>
+        <th>Nota</th>
+        <th>Fecha</th>
+        <th>Observaciones</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let nota of notas">
+        <td>{{ nota.idNota }}</td>
+        <td>{{ obtenerNombreAlumno(nota.idAlumno) }}</td>
+        <td>{{ obtenerNombreCurso(nota.idCurso) }}</td>
+        <td>{{ nota.tipoEvaluacion }}</td>
+        <td>{{ nota.nota }}</td>
+        <td>{{ nota.fechaRegistro }}</td>
+        <td>{{ nota.observaciones }}</td>
+        <td>
+          <div class="actions">
+            <button class="btn btn-warning" type="button" (click)="editarNota(nota)">Editar</button>
+            <button class="btn btn-danger" type="button" (click)="eliminarNota(nota.idNota)">Eliminar</button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
